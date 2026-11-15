@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Formula Pricing
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-formula-pricing/
  * Description: Price a product from customer-entered numbers (width, height, quantity, etc.) using a merchant-defined formula -- evaluated by a safe, allow-list-only expression parser, never PHP's eval().
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDFP_VERSION', '1.0.0');
+define('HDFP_VERSION', '1.0.1');
 define('HDFP_PLUGIN_FILE', __FILE__);
 define('HDFP_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDFP_PLUGIN_URL', plugin_dir_url(__FILE__));
