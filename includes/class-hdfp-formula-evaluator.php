@@ -9,13 +9,12 @@ if (!defined('ABSPATH')) {
 /**
  * Evaluates a merchant-defined pricing formula against customer-submitted numbers.
  *
- * Motivated by CVE-2026-4001: a competing "Custom Product Addons Pro" plugin passed
- * merchant-defined formula strings straight into PHP's eval() at price-calculation
- * time -- an unauthenticated remote code execution vulnerability, since the formula
- * text (and the values substituted into it) were never restricted to arithmetic at
- * all. This class closes that vulnerability class by construction, not by trying to
- * sanitize a string before eval()-ing it (a losing game -- there is no reliable
- * denylist of "dangerous PHP" once eval() is on the table):
+ * The risk this guards against: passing merchant-defined formula strings into PHP's eval() at
+ * price-calculation time is a remote code execution hole, since the formula text (and the
+ * values substituted into it) are never restricted to arithmetic. This class closes that
+ * vulnerability class by construction, not by trying to sanitize a string before eval()-ing
+ * it (a losing game -- there is no reliable denylist of "dangerous PHP" once eval() is on
+ * the table):
  *
  * - The formula is tokenized character-by-character into a strict set of token types:
  *   numbers, a fixed allow-list of variable names (the merchant's own configured
